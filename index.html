@@ -154,7 +154,7 @@
 <script>
 (() => {
   const BASE_FF = "https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd";
-  const BASE_CORE = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
+  const BASE_CORE = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
   const $ = (id) => document.getElementById(id);
   const input = $("file"), go = $("go"), list = $("list"), statusEl = $("status");
 
@@ -293,7 +293,7 @@
     try {
       await ensureLoaded();
     } catch (e) {
-      setStatus("Не удалось загрузить конвертер. Нужен интернет при первом запуске. " + (e && e.message ? e.message : ""), "err");
+      setStatus("Не удалось загрузить конвертер. Причина: " + (e && (e.message || e.name) ? (e.name ? e.name + ": " : "") + (e.message || "") : String(e)), "err");
       busy = false; go.disabled = false;
       return;
     }
